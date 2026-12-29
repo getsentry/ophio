@@ -18,6 +18,10 @@ See also [RFC119](https://github.com/getsentry/rfcs/pull/119) for more details.
 
 For more details, consult the [Repo Structure](#repo-structure) section.
 
+## Development
+
+Run `brew bundle`, `direnv allow` and then `make develop`.
+
 ## Publishing
 
 The release / publish workflow is fully set up in the repo.

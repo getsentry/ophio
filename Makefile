@@ -2,15 +2,13 @@
 
 develop \
 install-js-dev \
-install-rs-dev :
-	@make devenv-sync
+install-rs-dev : setup
 
-# This is to ensure devenv sync's only called once if the above
-# macros are combined e.g. `make install-rs-dev install-py-dev`
-.PHONY: devenv-sync
-devenv-sync:
-	devenv sync
-
+.PHONY: setup
+setup:
+	rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update
+	uv sync --locked --inexact
+	.venv/bin/maturin develop
 
 test:
 	OPHIO_SETTINGS=test .venv/bin/pytest -vv tests -v -m "not ci_only"
