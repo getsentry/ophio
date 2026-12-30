@@ -43,7 +43,7 @@ def main(context: dict[str, str]) -> int:
         (
             "uv",
             "sync",
-            "--frozen",
+            "--locked",
             "--quiet",
             "--active",
             "--inexact",
